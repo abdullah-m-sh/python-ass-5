@@ -1,0 +1,52 @@
+{% load static %}
+{% extends "students/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="m-0">Students Table</h4>
+  <a class="btn btn-success" href="{% url 'student_create' %}">+ Add New Student</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>University ID</th>
+            <th>National ID</th>
+            <th>Mobile Number</th>
+            <th>Address</th>
+            <th>Date of Birth</th>
+            <th>Image</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+            <tr>
+              <td>{{ s.full_name }}</td>
+              <td>{{ s.university_id }}</td>
+              <td>{{ s.national_id }}</td>
+              <td>{{ s.mobile }}</td>
+              <td>{{ s.address }}</td>
+              <td>{{ s.date_of_birth }}</td>
+              <td>
+                {% if s.image %}
+                  <img src="{{ s.image.url }}" alt="student" class="student-img">
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="7" class="text-center text-muted">No students added yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
